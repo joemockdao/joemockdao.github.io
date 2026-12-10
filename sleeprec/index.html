@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SleepRec – Sleep &amp; Snore Tracker | Your recordings stay on your phone</title>
+<meta name="description" content="SleepRec records your night, detects snoring and sleep talking, and gives you a clear morning summary. Audio stays on your device. Free on Google Play.">
+<meta property="og:title" content="SleepRec – find out what happens while you sleep">
+<meta property="og:description" content="Snoring, sleep talking and noise, detected on your phone. Your recordings stay on your device.">
+<meta property="og:image" content="https://giovannitrenta.it/sleeprec/assets/ios-slide-1.jpg">
+<meta property="og:url" content="https://giovannitrenta.it/sleeprec/">
+<link rel="canonical" href="https://giovannitrenta.it/sleeprec/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#070b1f">
+<link rel="icon" href="assets/icon.png">
+<style>
+:root{
+  --bg:#070b1f; --bg2:#0d1433; --card:#111a3d; --line:#222f66;
+  --text:#f3f5ff; --muted:#a4aedb; --a:#6f9bff; --b:#a78bfa; --c:#34d399;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(7,11,31,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+.nav-r{display:flex;align-items:center;gap:18px}
+.nav-r a.lnk{color:var(--muted);text-decoration:none;font-size:.92rem}
+.nav-r a.lnk:hover{color:var(--text)}
+.lang{display:flex;gap:4px;background:rgba(255,255,255,.06);padding:3px;border-radius:999px}
+.lang button{background:none;border:0;color:var(--muted);padding:5px 11px;border-radius:999px;cursor:pointer;font:600 .75rem inherit}
+.lang button[aria-pressed=true]{background:#fff;color:#0b1230}
+@media(max-width:700px){.nav-r a.lnk{display:none}}
+
+/* ---------- buttons ---------- */
+.play{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#0b1230;text-decoration:none;padding:12px 24px 12px 18px;border-radius:14px;font-weight:700;box-shadow:0 10px 30px rgba(111,155,255,.28);transition:transform .15s,box-shadow .15s}
+.play:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(111,155,255,.4)}
+.play svg{width:26px;height:26px;flex:none}
+.play small{display:block;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#4a5588;line-height:1.1}
+.play span{display:block;font-size:1.1rem;line-height:1.2}
+.play:focus-visible,.lang button:focus-visible,summary:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:72px 0 40px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:120%;background:
+  radial-gradient(600px 400px at 75% 30%,rgba(111,155,255,.35),transparent 70%),
+  radial-gradient(500px 360px at 20% 10%,rgba(167,139,250,.25),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(111,155,255,.12);border:1px solid rgba(111,155,255,.3);color:#c4d4ff;padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:600;margin-bottom:20px}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin-bottom:20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b) 60%,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.2rem;color:var(--muted);max-width:520px;margin-bottom:30px}
+.stores{display:flex;flex-wrap:wrap;gap:12px}
+.platforms{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.platforms span{background:rgba(255,255,255,.06);border:1px solid var(--line);padding:9px 18px;border-radius:999px;font-weight:600;font-size:.95rem}
+@media(max-width:900px){.stores{justify-content:center}}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;color:var(--muted);font-size:.9rem}
+.trust b{color:var(--text)}
+.stars{color:#fbbf24;letter-spacing:2px}
+
+/* phone mockups: proporzioni reali dello schermo (672x1500), mai stirate */
+.phone{position:relative;aspect-ratio:770/1671;border-radius:34px;background:#000;padding:7px;border:2px solid #2b3877;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.05) inset}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:27px}
+.stage{position:relative;height:560px;display:flex;justify-content:center}
+.stage .phone{position:absolute;width:230px;top:20px}
+.stage .p1{transform:translateX(-150px) rotate(-8deg) scale(.88);z-index:1;opacity:.95}
+.stage .p2{transform:translateY(-10px);z-index:3;width:260px}
+.stage .p3{transform:translateX(150px) rotate(8deg) scale(.88);z-index:1;opacity:.95}
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;text-align:center}
+  .lead{margin-left:auto;margin-right:auto}
+  .trust{justify-content:center}
+  .stage{height:520px}
+}
+@media(max-width:520px){
+  .stage{height:430px}
+  .stage .phone{width:170px}
+  .stage .p2{width:200px}
+  .stage .p1{transform:translateX(-105px) rotate(-8deg) scale(.88)}
+  .stage .p3{transform:translateX(105px) rotate(8deg) scale(.88)}
+}
+
+/* ---------- stat band ---------- */
+.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.02),transparent)}
+.band .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:28px;padding-bottom:28px;text-align:center}
+.band strong{display:block;font-size:1.9rem;font-weight:800;letter-spacing:-.02em}
+.band span{color:var(--muted);font-size:.9rem}
+@media(max-width:700px){.band .wrap{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- sections ---------- */
+section{padding:88px 0}
+.kicker{color:var(--a);font-weight:700;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.12;letter-spacing:-.025em;font-weight:800;margin-bottom:14px}
+.sec-sub{color:var(--muted);font-size:1.08rem;max-width:620px}
+.center{text-align:center}.center .sec-sub{margin:0 auto}
+
+.row{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.row+.row{margin-top:96px}
+.row.flip .media{order:2}
+.media{display:flex;justify-content:center;position:relative}
+.media::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(111,155,255,.3),transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.media .phone{width:280px;position:relative}
+.duo{gap:0}
+.duo .phone{width:205px}
+.dev{margin:0;position:relative;text-align:center}
+.dev+.dev{margin-left:14px;margin-top:70px}
+.dev figcaption{margin-top:12px;color:var(--muted);font-size:.85rem;font-weight:600;letter-spacing:.04em}
+@media(max-width:520px){.duo .phone{width:150px}.dev+.dev{margin-left:-20px;margin-top:44px}}
+.row ul{list-style:none;margin-top:22px;display:grid;gap:12px}
+.row li{display:flex;gap:12px;color:var(--muted)}
+.row li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23062b1d' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+@media(max-width:860px){
+  .row{grid-template-columns:1fr;gap:36px;text-align:left}
+  .row.flip .media{order:0}
+  .row+.row{margin-top:72px}
+}
+
+.gallery{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px max(24px,calc((100vw - 1120px)/2)) 24px;margin-top:8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#33459a transparent}
+.gallery img{flex:none;width:300px;height:auto;aspect-ratio:1179/2556;border-radius:28px;scroll-snap-align:center;box-shadow:0 24px 50px rgba(0,0,0,.5);border:1px solid #2b3877}
+@media(max-width:520px){.gallery img{width:240px}}
+/* feature cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:44px}
+.card{background:linear-gradient(180deg,var(--card),#0d1536);border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:#3b4d9c}
+.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;background:linear-gradient(135deg,rgba(111,155,255,.25),rgba(167,139,250,.25));border:1px solid rgba(111,155,255,.35)}
+.ico svg{width:24px;height:24px;stroke:#cdd9ff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.1rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.97rem}
+
+/* privacy */
+.priv{background:linear-gradient(135deg,#12204f,#1a1450);border:1px solid #33459a;border-radius:28px;padding:48px 36px;text-align:center;position:relative;overflow:hidden}
+.priv::after{content:"";position:absolute;inset:auto -10% -60% -10%;height:100%;background:radial-gradient(closest-side,rgba(52,211,153,.18),transparent);pointer-events:none}
+.priv .ico{margin:0 auto 18px;width:60px;height:60px;border-radius:18px;background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.4)}
+.priv .ico svg{width:30px;height:30px;stroke:#6ee7b7}
+.priv p{color:#c3cdf2;max-width:640px;margin:0 auto;font-size:1.08rem}
+
+/* watch */
+.watch{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.watches{display:grid;grid-template-columns:repeat(2,160px);gap:18px}
+.watches img{width:160px;height:160px;border-radius:50%;border:5px solid #1d2a63;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 40px rgba(111,155,255,.25)}
+.watches img.aw{border-radius:38px;height:auto;aspect-ratio:416/496;object-fit:cover}
+@media(max-width:860px){.watch{grid-template-columns:1fr;text-align:center;gap:32px}.watches{justify-content:center;margin:0 auto}}
+@media(max-width:420px){.watches{grid-template-columns:repeat(2,130px)}.watches img{width:130px;height:130px}}
+
+/* faq */
+.faq{max-width:760px;margin:40px auto 0;display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 20px}
+summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--a);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);padding:0 0 16px}
+
+/* cta */
+.cta{background:linear-gradient(135deg,#243a8c,#5b3fb0);border-radius:32px;padding:64px 28px;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 65%);top:-250px;right:-100px}
+.cta h2,.cta p{position:relative}
+.cta p{color:#dbe3ff;margin:0 auto 28px;max-width:520px}
+.cta .play{position:relative}
+
+footer{padding:40px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="34" height="34">SleepRec</a>
+    <div class="nav-r">
+      <a class="lnk" href="#features" data-i="nav_features">Features</a>
+      <a class="lnk" href="#privacy" data-i="nav_privacy">Privacy</a>
+      <a class="lnk" href="#faq" data-i="nav_faq">FAQ</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-set="en" aria-pressed="true">EN</button>
+        <button data-set="it" aria-pressed="false">IT</button>
+        <button data-set="pt" aria-pressed="false">PT</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">🌙 <span data-i="eyebrow">Sleep &amp; snore tracker for Android and iPhone</span></div>
+      <h1><span data-i="h1a">What happens</span> <em data-i="h1b">while you sleep?</em></h1>
+      <p class="lead" data-i="lead">SleepRec listens to your night, finds snoring, sleep talking and noises, and gives you a clear summary in the morning. Your recordings stay on your phone.</p>
+      <div class="stores">
+        <a class="play" href="https://play.google.com/store/apps/details?id=it.joe.sleeprec">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7z"/><path fill="#fbbc04" d="M16.2 15.4l-3.3-3.4 3.3-3.4 4.1 2.3c1.2.7 1.2 1.8 0 2.5z"/><path fill="#ea4335" d="M12.9 12l-9.3 9.7c.4.4 1 .4 1.7 0l10.9-6.3z"/><path fill="#4285f4" d="M12.9 12l3.3-3.4L5.3 2.3c-.7-.4-1.3-.4-1.7 0z"/></svg>
+          <div><small data-i="get_on">Get it on</small><span>Google Play</span></div>
+        </a>
+        <a class="play" href="https://apps.apple.com/app/id1528754113">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0b1230" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+          <div><small data-i="get_on_ios">Download on the</small><span>App Store</span></div>
+        </a>
+      </div>
+      <div class="trust">
+        <span><span class="stars">★★★★★</span> <b>4.6</b> <span data-i="on_play">on Google Play</span></span>
+        <span>✓ <span data-i="t_free">Free</span></span>
+        <span>✓ <span data-i="t_noacc">No account</span></span>
+      </div>
+    </div>
+    <div class="stage" aria-label="SleepRec screenshots">
+      <div class="phone p1"><img data-loc src="assets/ios-screen-4.jpg" alt="SleepRec on iPhone: noise timeline" loading="eager"></div>
+      <div class="phone p2"><img data-loc src="assets/ios-screen-1.jpg" alt="SleepRec on iPhone: last night score 84" loading="eager"></div>
+      <div class="phone p3"><img data-loc src="assets/ios-screen-2.jpg" alt="SleepRec on iPhone: snoring and sleep talk recordings" loading="eager"></div>
+    </div>
+  </div>
+</header>
+
+<div class="band">
+  <div class="wrap">
+    <div><strong>10</strong><span data-i="s_lang">languages</span></div>
+    <div><strong>100%</strong><span data-i="s_local">processed on your phone</span></div>
+    <div><strong>5</strong><span data-i="s_wear">device types: phone, tablet, foldable, 2 watches</span></div>
+    <div><strong>0</strong><span data-i="s_acc">accounts required</span></div>
+  </div>
+</div>
+
+<!-- ================= FEATURE ROWS ================= -->
+<section id="features">
+  <div class="wrap">
+
+    <div class="row">
+      <div>
+        <div class="kicker" data-i="k1">Last night at a glance</div>
+        <h2 data-i="r1t">A score, your times and the whole night in one card</h2>
+        <p class="sec-sub" data-i="r1p">Open the app and see how the night went: bedtime, wake-up and a timeline coloured by what the microphone heard.</p>
+        <ul>
+          <li data-i="r1a">Sleep score based on duration and how quiet the night was</li>
+          <li data-i="r1b">Every sound is classified: silence, ambient noise, snoring, sneezing…</li>
+          <li data-i="r1c">Swipe to start, or schedule the recording to begin in 30 minutes</li>
+        </ul>
+      </div>
+      <div class="media duo"><figure class="dev"><div class="phone"><img data-loc src="assets/ios-screen-1.jpg" alt="Home on iPhone" loading="lazy"></div><figcaption>iPhone</figcaption></figure><figure class="dev"><div class="phone"><img data-loc src="assets/phone-home.jpg" alt="Home on Android" loading="lazy"></div><figcaption>Android</figcaption></figure></div>
+    </div>
+
+    <div class="row flip">
+      <div>
+        <div class="kicker" data-i="k2">Night sounds</div>
+        <h2 data-i="r2t">See exactly when it got loud</h2>
+        <p class="sec-sub" data-i="r2p">A timeline of every noise with peak and average decibels, so you can find the moments that matter and replay only those.</p>
+        <ul>
+          <li data-i="r2a">On-device AI recognises snoring and speech</li>
+          <li data-i="r2b">Filter by sound type and jump to any hour</li>
+          <li data-i="r2c">Share “what I said in my sleep” with one tap</li>
+        </ul>
+      </div>
+      <div class="media duo"><figure class="dev"><div class="phone"><img data-loc src="assets/ios-screen-4.jpg" alt="Noise timeline on iPhone" loading="lazy"></div><figcaption>iPhone</figcaption></figure><figure class="dev"><div class="phone"><img data-loc src="assets/phone-sounds.jpg" alt="Noise timeline on Android" loading="lazy"></div><figcaption>Android</figcaption></figure></div>
+    </div>
+
+    <div class="row">
+      <div>
+        <div class="kicker" data-i="k3">Trends &amp; insights</div>
+        <h2 data-i="r3t">Understand what affects your sleep</h2>
+        <p class="sec-sub" data-i="r3p">Daily and weekly trends, sleep debt, a sleep diary and a dream journal, plus lifestyle factors like caffeine or exercise.</p>
+        <ul>
+          <li data-i="r3a">Weekly overview and sleep debt</li>
+          <li data-i="r3b">Snore score and how it changes over time</li>
+          <li data-i="r3c">Export a PDF report to show your doctor</li>
+        </ul>
+      </div>
+      <div class="media duo"><figure class="dev"><div class="phone"><img data-loc src="assets/ios-screen-3.jpg" alt="Statistics on iPhone" loading="lazy"></div><figcaption>iPhone</figcaption></figure><figure class="dev"><div class="phone"><img data-loc src="assets/phone-trends.jpg" alt="Statistics on Android" loading="lazy"></div><figcaption>Android</figcaption></figure></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= GALLERIA ================= -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="center">
+      <div class="kicker" data-i="ga_k">In action</div>
+      <h2 data-i="ga_t">Your night, screen by screen</h2>
+    </div>
+  </div>
+  <div class="gallery" tabindex="0" aria-label="SleepRec screenshots">
+    <img data-loc src="assets/ios-slide-1.jpg" alt="Start tracking in one swipe" loading="lazy">
+    <img data-loc src="assets/ios-slide-2.jpg" alt="Find snoring, coughs and sleep talk" loading="lazy">
+    <img data-loc src="assets/ios-slide-3.jpg" alt="See sleep and sound together" loading="lazy">
+    <img data-loc src="assets/ios-slide-4.jpg" alt="Pinpoint every night sound" loading="lazy">
+    <img data-loc src="assets/ios-slide-5.jpg" alt="Drift off with calming sounds" loading="lazy">
+    <img data-loc src="assets/ios-slide-6.jpg" alt="Free, no ads, built for privacy" loading="lazy">
+  </div>
+</section>
+
+<!-- ================= MORE FEATURES ================= -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="center">
+      <div class="kicker" data-i="k4">And more</div>
+      <h2 data-i="g_t">Everything for a better night</h2>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M5 4L2.5 6.5M19 4l2.5 2.5"/></svg></div><h3 data-i="g1t">Alarm &amp; reminders</h3><p data-i="g1p">A wake-up alarm and bedtime reminders that follow your sleep schedule.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></div><h3 data-i="g2t">Relaxing sounds</h3><p data-i="g2p">Calming sounds with a timer, plus a guided breathing exercise.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 13h8M8 17h5"/></svg></div><h3 data-i="g3t">PDF sleep report</h3><p data-i="g3p">Export your nights as a clean report, ready to share.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.3-9A5.2 5.2 0 0 1 12 6a5.2 5.2 0 0 1 9.3 6c-2.3 4.5-9.3 9-9.3 9z"/></svg></div><h3 data-i="g4t">Health Connect</h3><p data-i="g4p">Share your sleep sessions with Health Connect.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div><h3 data-i="g5t">Widget &amp; Quick Tile</h3><p data-i="g5p">Start the night from your home screen or quick settings.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div><h3 data-i="g6t">Diary &amp; dreams</h3><p data-i="g6p">Log your mood, energy and dreams each morning.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRIVACY ================= -->
+<section id="privacy" style="padding-top:0">
+  <div class="wrap">
+    <div class="priv">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h2 data-i="p_t">Your nights stay yours</h2>
+      <p data-i="p_p">Recordings, analysis and sleep data are stored and processed on your phone. No account, and your audio is never uploaded to the cloud.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PIATTAFORME ================= -->
+<section style="padding-top:0">
+  <div class="wrap center">
+    <div class="kicker" data-i="pl_k">Every device</div>
+    <h2 data-i="pl_t">One app, wherever you sleep</h2>
+    <p class="sec-sub" data-i="pl_p">SleepRec is on Android and Apple devices, with the same clear view of your night.</p>
+    <div class="platforms">
+      <span>Android</span><span>iPhone</span><span>iPad</span><span>iPhone Duo</span><span>Wear OS</span><span>Apple Watch</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WEAR ================= -->
+<section style="padding-top:0">
+  <div class="wrap watch">
+    <div class="watches">
+      <img class="aw" src="assets/applewatch-recording.png" alt="SleepRec on Apple Watch: recording" loading="lazy">
+      <img class="aw" src="assets/applewatch-factors.png" alt="SleepRec on Apple Watch: sleep factors" loading="lazy">
+      <img src="assets/watch-recording.png" alt="SleepRec on Wear OS recording" loading="lazy">
+      <img src="assets/watch-checkin.png" alt="SleepRec on Wear OS morning check-in" loading="lazy">
+    </div>
+    <div>
+      <div class="kicker">Wear OS · Apple Watch</div>
+      <h2 data-i="w_t">Also on your wrist</h2>
+      <p class="sec-sub" data-i="w_p">Standalone apps for Wear OS and Apple Watch record the night from your wrist, sync it to your phone and show last night’s stats.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="center"><div class="kicker">FAQ</div><h2 data-i="f_t">Questions</h2></div>
+    <div class="faq">
+      <details><summary data-i="q1">Is it free?</summary><p data-i="a1">Yes, you can download it free from Google Play and the App Store.</p></details>
+      <details><summary data-i="q2">Does it drain the battery?</summary><p data-i="a2">Keep the phone charging overnight. SleepRec warns you before you start if battery or free space is low.</p></details>
+      <details><summary data-i="q3">Does it measure sleep stages (deep, REM)?</summary><p data-i="a3">Not from the microphone: sound alone can’t reliably tell sleep stages apart, so SleepRec doesn’t pretend to. It focuses on what sound shows: snoring, talking, noise and how quiet your night was. If your smartwatch records sleep stages, SleepRec can show them next to the sound.</p></details>
+      <details><summary data-i="q4">Is it a medical device?</summary><p data-i="a4">No. It is not for diagnosis. If you think you have a sleep disorder, talk to a doctor.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <h2 data-i="c_t">Try it tonight</h2>
+      <p data-i="c_p">Made by one independent developer. Your feedback shapes the next version.</p>
+      <div class="stores" style="justify-content:center;position:relative">
+        <a class="play" href="https://play.google.com/store/apps/details?id=it.joe.sleeprec">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7z"/><path fill="#fbbc04" d="M16.2 15.4l-3.3-3.4 3.3-3.4 4.1 2.3c1.2.7 1.2 1.8 0 2.5z"/><path fill="#ea4335" d="M12.9 12l-9.3 9.7c.4.4 1 .4 1.7 0l10.9-6.3z"/><path fill="#4285f4" d="M12.9 12l3.3-3.4L5.3 2.3c-.7-.4-1.3-.4-1.7 0z"/></svg>
+          <div><small data-i="get_on">Get it on</small><span>Google Play</span></div>
+        </a>
+        <a class="play" href="https://apps.apple.com/app/id1528754113">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0b1230" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+          <div><small data-i="get_on_ios">Download on the</small><span>App Store</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 SleepRec · Giovanni Trenta · <a href="https://play.google.com/store/apps/details?id=it.joe.sleeprec">Google Play</a> · <a href="https://apps.apple.com/app/id1528754113">App Store</a></div>
+</footer>
+
+<script>
+// Il testo inglese è già nell'HTML (utile ai motori di ricerca e senza JS).
+// Qui solo le traduzioni: la lingua è quella del browser, oppure l'ultima scelta.
+(function(){
+  var T={
+  it:{nav_features:"Funzioni",nav_privacy:"Privacy",nav_faq:"FAQ",
+   eyebrow:"Tracker del sonno e del russamento per Android e iPhone",h1a:"Cosa succede",h1b:"mentre dormi?",
+   lead:"SleepRec ascolta la tua notte, trova russamento, parlato nel sonno e rumori, e ti dà un riepilogo chiaro al mattino. Le registrazioni restano sul tuo telefono.",
+   get_on:"Scaricala su",get_on_ios:"Scaricala su",on_play:"su Google Play",t_free:"Gratis",t_noacc:"Nessun account",
+   s_lang:"lingue",s_local:"elaborato sul telefono",s_wear:"tipi di dispositivo: telefono, tablet, pieghevole, 2 orologi",s_acc:"account richiesti",
+   k1:"L'ultima notte in un colpo d'occhio",r1t:"Un punteggio, i tuoi orari e tutta la notte in una card",
+   r1p:"Apri l'app e vedi com'è andata: ora di letto, risveglio e una timeline colorata in base a ciò che ha sentito il microfono.",
+   r1a:"Punteggio basato su durata e quiete della notte",r1b:"Ogni suono è classificato: silenzio, rumore ambiente, russamento, starnuti…",r1c:"Scorri per iniziare, o programma l'avvio tra 30 minuti",
+   k2:"Suoni della notte",r2t:"Vedi esattamente quando c'è stato rumore",
+   r2p:"Una timeline di ogni rumore con picco e media in decibel: trovi i momenti che contano e riascolti solo quelli.",
+   r2a:"L'IA sul dispositivo riconosce russamento e voce",r2b:"Filtra per tipo di suono e vai a qualsiasi ora",r2c:"Condividi «cosa ho detto nel sonno» con un tocco",
+   k3:"Andamento e approfondimenti",r3t:"Capisci cosa influisce sul tuo sonno",
+   r3p:"Andamento giornaliero e settimanale, debito di sonno, diario del sonno e dei sogni, più fattori come caffè o sport.",
+   r3a:"Panoramica settimanale e debito di sonno",r3b:"Punteggio russamento e come cambia nel tempo",r3c:"Esporta un report PDF da mostrare al medico",
+   k4:"E non solo",g_t:"Tutto per una notte migliore",
+   g1t:"Sveglia e promemoria",g1p:"Una sveglia e promemoria per andare a letto, in linea con il tuo orario.",
+   g2t:"Suoni rilassanti",g2p:"Suoni rilassanti con timer ed esercizio di respirazione guidato.",
+   g3t:"Report PDF del sonno",g3p:"Esporta le tue notti in un report pulito, pronto da condividere.",
+   g4t:"Health Connect",g4p:"Condividi le sessioni di sonno con Health Connect.",
+   g5t:"Widget e Quick Tile",g5p:"Avvia la notte dalla home o dalle impostazioni rapide.",
+   g6t:"Diario e sogni",g6p:"Annota umore, energia e sogni ogni mattina.",
+   p_t:"Le tue notti restano tue",p_p:"Registrazioni, analisi e dati del sonno sono salvati ed elaborati sul tuo telefono. Nessun account e il tuo audio non viene mai caricato nel cloud.",
+   w_t:"Anche al polso",w_p:"App autonome per Wear OS e Apple Watch registrano la notte dal polso, la sincronizzano col telefono e mostrano le statistiche dell'ultima notte.",pl_k:"Ogni dispositivo",pl_t:"Un'unica app, ovunque tu dorma",pl_p:"SleepRec è su Android e sui dispositivi Apple, con la stessa vista chiara della tua notte.",
+   ga_k:"In azione",ga_t:"La tua notte, schermata per schermata",f_t:"Domande",q1:"È gratis?",a1:"Sì, si scarica gratis da Google Play e dall'App Store.",
+   q2:"Consuma molta batteria?",a2:"Tieni il telefono in carica di notte. SleepRec ti avvisa prima di iniziare se batteria o spazio sono pochi.",
+   q3:"Misura le fasi del sonno (profondo, REM)?",a3:"Non dal microfono: il solo suono non distingue in modo affidabile le fasi, quindi SleepRec non finge di farlo. Si concentra su ciò che il suono mostra: russamento, parlato, rumori e quanto è stata tranquilla la notte. Se il tuo smartwatch registra le fasi del sonno, SleepRec può mostrarle accanto al suono.",
+   q4:"È un dispositivo medico?",a4:"No, non serve per diagnosi. Se pensi di avere un disturbo del sonno, parlane con un medico.",
+   c_t:"Provala stanotte",c_p:"Fatta da uno sviluppatore indipendente. Il tuo parere guida la prossima versione."},
+  pt:{nav_features:"Recursos",nav_privacy:"Privacidade",nav_faq:"FAQ",
+   eyebrow:"Monitor de sono e ronco para Android e iPhone",h1a:"O que acontece",h1b:"enquanto você dorme?",
+   lead:"O SleepRec escuta a sua noite, detecta ronco, fala durante o sono e ruídos, e mostra um resumo claro pela manhã. As gravações ficam no seu celular.",
+   get_on:"Disponível no",get_on_ios:"Baixe na",on_play:"no Google Play",t_free:"Grátis",t_noacc:"Sem conta",
+   s_lang:"idiomas",s_local:"processado no celular",s_wear:"tipos de dispositivo: celular, tablet, dobrável, 2 relógios",s_acc:"contas necessárias",
+   k1:"A última noite num relance",r1t:"Uma pontuação, seus horários e a noite toda num só cartão",
+   r1p:"Abra o app e veja como foi a noite: hora de dormir, de acordar e uma linha do tempo colorida pelo que o microfone ouviu.",
+   r1a:"Pontuação baseada na duração e na calma da noite",r1b:"Cada som é classificado: silêncio, ruído ambiente, ronco, espirro…",r1c:"Deslize para começar ou programe o início em 30 minutos",
+   k2:"Sons da noite",r2t:"Veja exatamente quando houve barulho",
+   r2p:"Uma linha do tempo de cada ruído com pico e média em decibéis: ache os momentos importantes e ouça só eles.",
+   r2a:"A IA no aparelho reconhece ronco e voz",r2b:"Filtre por tipo de som e vá para qualquer hora",r2c:"Compartilhe «o que eu disse dormindo» com um toque",
+   k3:"Tendências e análises",r3t:"Entenda o que afeta o seu sono",
+   r3p:"Tendências diárias e semanais, dívida de sono, diário do sono e de sonhos, além de fatores como cafeína e exercício.",
+   r3a:"Visão semanal e dívida de sono",r3b:"Pontuação de ronco e como muda com o tempo",r3c:"Exporte um relatório em PDF para o médico",
+   k4:"E mais",g_t:"Tudo para uma noite melhor",
+   g1t:"Alarme e lembretes",g1p:"Um alarme e lembretes para dormir, de acordo com o seu horário.",
+   g2t:"Sons relaxantes",g2p:"Sons calmantes com timer e um exercício de respiração guiado.",
+   g3t:"Relatório PDF do sono",g3p:"Exporte suas noites num relatório limpo, pronto para compartilhar.",
+   g4t:"Health Connect",g4p:"Compartilhe suas sessões de sono com o Health Connect.",
+   g5t:"Widget e Quick Tile",g5p:"Inicie a noite pela tela inicial ou pelas configurações rápidas.",
+   g6t:"Diário e sonhos",g6p:"Registre humor, energia e sonhos toda manhã.",
+   p_t:"Suas noites são só suas",p_p:"Gravações, análises e dados de sono são salvos e processados no seu celular. Sem conta, e o seu áudio nunca é enviado para a nuvem.",
+   w_t:"Também no pulso",w_p:"Apps independentes para Wear OS e Apple Watch gravam a noite pelo pulso, sincronizam com o celular e mostram as estatísticas da última noite.",pl_k:"Todos os dispositivos",pl_t:"Um só app, onde você dormir",pl_p:"O SleepRec está no Android e nos dispositivos Apple, com a mesma visão clara da sua noite.",
+   ga_k:"Em ação",ga_t:"Sua noite, tela por tela",f_t:"Perguntas",q1:"É grátis?",a1:"Sim, você baixa grátis no Google Play e na App Store.",
+   q2:"Gasta muita bateria?",a2:"Deixe o celular carregando à noite. O SleepRec avisa antes de começar se a bateria ou o espaço estiverem baixos.",
+   q3:"Mede as fases do sono (profundo, REM)?",a3:"Não pelo microfone: só o som não distingue as fases com confiança, então o SleepRec não finge. Ele foca no que o som mostra: ronco, fala, ruídos e a calma da noite. Se o seu smartwatch registra as fases do sono, o SleepRec pode mostrá-las ao lado do som.",
+   q4:"É um dispositivo médico?",a4:"Não, não serve para diagnóstico. Se acha que tem um distúrbio do sono, fale com um médico.",
+   c_t:"Experimente hoje à noite",c_p:"Feito por um desenvolvedor independente. O seu feedback guia a próxima versão."}
+  };
+  var nodes=document.querySelectorAll('[data-i]');
+  nodes.forEach(function(n){n.dataset.en=n.innerHTML});
+  function apply(l){
+    document.documentElement.lang=l;
+    nodes.forEach(function(n){var k=n.dataset.i;n.innerHTML=(l!=='en'&&T[l][k])?T[l][k]:n.dataset.en});
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
+    // Screenshot nella lingua scelta: assets/x.jpg (inglese) -> assets/x.it.jpg / x.pt.jpg
+    document.querySelectorAll('img[data-loc]').forEach(function(im){
+      if(!im.dataset.base) im.dataset.base=im.getAttribute('src');
+      im.src = l==='en' ? im.dataset.base : im.dataset.base.replace('.jpg','.'+l+'.jpg');
+    });
+  }
+  function pick(){
+    var s=localStorage.getItem('lang');if(s==='en'||s==='it'||s==='pt')return s;
+    var b=(navigator.language||'en').slice(0,2);return (b==='it'||b==='pt')?b:'en';
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click',function(){localStorage.setItem('lang',b.dataset.set);apply(b.dataset.set)});
+  });
+  apply(pick());
+})();
+</script>
+</body>
+</html>
