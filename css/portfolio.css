@@ -237,6 +237,12 @@ h1 { max-width: 650px; margin: 14px 0 2px; font-size: clamp(3.1rem, 7vw, 6rem); 
 .project-content > p { min-height: 47px; margin: 5px 0 12px; color: var(--muted); font-size: .86rem; line-height: 1.5; }
 .tag-list { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 0; list-style: none; }
 .tag-list li { padding: 3px 9px; border: 1px solid rgba(151, 234, 210, .38); color: #c6d0cc; border-radius: 999px; font-size: .69rem; line-height: 1.2; }
+.store-stats { display: grid; gap: 4px; margin-top: 14px; }
+.store-stats p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 0; }
+.store-downloads strong { font-size: 1.9rem; line-height: 1.1; }
+.store-downloads span, .store-rating span:last-child { color: var(--muted); font-size: .8rem; }
+.store-rating b { font-size: .9rem; }
+.store-stars { letter-spacing: 1px; background: linear-gradient(90deg, #e3b341 calc(var(--rating) * 20%), rgba(127, 127, 127, .35) 0); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .project-links { display: flex; flex-wrap: wrap; gap: 19px; margin-top: 14px; color: var(--accent); font-size: .79rem; font-weight: 700; }
 .project-links a:hover { text-decoration: underline; }
 
